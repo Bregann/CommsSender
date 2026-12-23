@@ -47,5 +47,8 @@
     "eslint-import-resolver-typescript": "^4.0.0",
     "typescript": "~6.0.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "plist": "^5.0.1"
+  }
 }
