@@ -29,7 +29,7 @@ jobs:
       - run: dotnet build CommsSender.sln --no-restore -c Release
 
   app:
-    name: Expo app (lint, type-check, SDK versions)
+    name: Expo app (lint, type-check, stories, SDK versions)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -45,6 +45,10 @@ jobs:
       - name: Lint (errors or warnings fail the build)
         run: npm run lint -- --max-warnings 0
       - run: npx tsc --noEmit
+      - name: Install Chromium for the story tests
+        run: npx playwright install --with-deps chromium
+      - name: Story tests (every Storybook story renders, passes its accessibility checks and its play steps)
+        run: npm test
       - name: Check packages match the Expo SDK
         # Advisory only: flags when the app is behind its Expo SDK's expected versions.
         # Renovate leaves Expo packages alone, so fix with `npx expo install --fix` and test on a device.
