@@ -42,3 +42,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+# storybook
+storybook-static
+*storybook.log
