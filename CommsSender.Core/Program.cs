@@ -16,7 +16,10 @@ using Hangfire.MemoryStorage;
 using Testcontainers.PostgreSql;
 #endif
 
-Log.Logger = new LoggerConfiguration().WriteTo.Async(x => x.File("/app/Logs/log.log", retainedFileCountLimit: 7, rollingInterval: RollingInterval.Day)).WriteTo.Console().CreateLogger();
+// Sends the logs to Project Monitor once the settings, with its key, are loaded
+var projectMonitorSink = new ProjectMonitorSink();
+
+Log.Logger = new LoggerConfiguration().WriteTo.Async(x => x.File("/app/Logs/log.log", retainedFileCountLimit: 7, rollingInterval: RollingInterval.Day)).WriteTo.Console().WriteTo.Sink(projectMonitorSink, ProjectMonitorSink.Batching).CreateLogger();
 Log.Information("Logger Setup");
 
 var builder = WebApplication.CreateBuilder(args);
@@ -121,6 +124,7 @@ using (var scope = app.Services.CreateScope())
 
 var environmentalSettingHelper = app.Services.GetService<IEnvironmentalSettingHelper>()!;
 await environmentalSettingHelper.LoadEnvironmentalSettings();
+projectMonitorSink.Start(environmentalSettingHelper);
 
 // Configure the HTTP request pipeline.
 app.UseSwagger();
@@ -167,3 +171,6 @@ RecurringJob.AddOrUpdate<IMessageService>(
     "* * * * *");
 
 app.Run();
+
+// Send what's left
+Log.CloseAndFlush();
