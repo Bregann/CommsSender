@@ -29,7 +29,7 @@ namespace CommsSender.Domain.Services
 
             await context.SaveChangesAsync();
 
-            Log.Information($"Queued Telegram message for ChatId {message.ChatId}. Contents {message.MessageText}");
+            Log.Information("Queued Telegram message");
         }
 
         public async Task QueuePushNotification(QueuePushNotificationRequest message)
@@ -45,7 +45,7 @@ namespace CommsSender.Domain.Services
             });
 
             await context.SaveChangesAsync();
-            Log.Information($"Queued Push Notification message. Title: {message.Title}, Body: {message.Body}");
+            Log.Information("Queued Push Notification message");
         }
 
         public async Task ProcessPendingMessages()
