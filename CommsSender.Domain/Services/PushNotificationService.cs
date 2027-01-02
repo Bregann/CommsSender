@@ -16,7 +16,7 @@ namespace CommsSender.Domain.Services
             });
 
             await context.SaveChangesAsync();
-            Log.Information("Registered new push token: {Token}", token);
+            Log.Information("Registered new push token");
         }
     }
 }
